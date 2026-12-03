@@ -64,7 +64,7 @@
       ctx.arc(dotX, dotY, 11.5, 0, Math.PI * 2);
       ctx.fill();
 
-      const partColors = ["#EF4444","#F97316","#EAB308","#10B981","#0EA5E9","#6366F1","#A855F7","#EC4899"];
+      const partColors = ["#F97316","#EAB308","#10B981","#0EA5E9","#6366F1","#A855F7","#EC4899"];
       const gap = 30;
       const startX = size * 0.5 - (gap * (partColors.length - 1)) / 2;
       partColors.forEach((col, i) => {
@@ -184,7 +184,7 @@
       <div class="min-w-0">
         <div class="flex items-center gap-1.5">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">GS25 파트별 점포 위치 지도</h1>
-          <span class="text-[11px] font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full border border-blue-200 shrink-0">108개점</span>
+          <span class="text-[11px] font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full border border-blue-200 shrink-0">107개점</span>
         </div>
         <p id="headerStatus" class="text-[11px] text-slate-500 truncate">편의점(CS2) 정밀 매핑 · 수동/주소 보정 지원</p>
       </div>
@@ -228,7 +228,7 @@
         🗺️ 카카오지도 보기
       </button>
       <button id="tabListBtn" onclick="switchMobileView('list')" class="py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">
-        📋 점포 목록 (<span id="mobileCountBadge">108</span>)
+        📋 점포 목록 (<span id="mobileCountBadge">107</span>)
       </button>
     </div>
     <div id="mobilePartBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
@@ -262,13 +262,13 @@
             </div>
           </div>
           <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-200/70">
-            <span class="text-slate-600">카카오맵 즐겨찾기 체크: <strong id="progressText" class="text-slate-900">0 / 108</strong></span>
+            <span class="text-slate-600">카카오맵 즐겨찾기 체크: <strong id="progressText" class="text-slate-900">0 / 107</strong></span>
             <button onclick="resetChecked()" class="text-slate-400 hover:text-red-500 underline">체크초기화</button>
           </div>
         </div>
 
         <div class="flex items-center justify-between text-[11px] text-slate-500">
-          <span>표시 점포 <strong id="filteredCount" class="text-slate-800">108</strong>개</span>
+          <span>표시 점포 <strong id="filteredCount" class="text-slate-800">107</strong>개</span>
           <button onclick="openKeyModal()" class="text-slate-400 hover:text-slate-700 underline">🔑 API 키 변경</button>
         </div>
       </div>
@@ -326,7 +326,7 @@
         <!-- 파트 범례 -->
         <div class="bg-white/95 backdrop-blur rounded-2xl shadow-lg border border-slate-200 p-2.5 max-w-[240px]">
           <div class="flex items-center justify-between mb-1.5 gap-2">
-            <span class="text-[11px] font-bold text-slate-800">파트별 색상 (8개 파트)</span>
+            <span class="text-[11px] font-bold text-slate-800">파트별 색상 (7개 파트)</span>
             <button onclick="toggleLegend()" id="legendToggleText" class="text-[10px] text-blue-600 font-semibold">접기</button>
           </div>
           <div id="legendGrid" class="grid grid-cols-2 gap-x-2.5 gap-y-1 text-[11px]"></div>
@@ -420,10 +420,6 @@
 
   <script>
     const PART_COLORS = {
-  "OFC명": {
-    "hex": "#EF4444",
-    "short": "O"
-  },
   "김기성": {
     "hex": "#F97316",
     "short": "김"
@@ -454,11 +450,6 @@
   }
 };
     const RAW_STORES = [
-  {
-    "파트명": "OFC명",
-    "점포명": "점포명",
-    "초기주소": ""
-  },
   {
     "파트명": "김기성",
     "점포명": "GS25가산아스크점",
